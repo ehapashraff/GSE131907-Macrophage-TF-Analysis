@@ -4,6 +4,16 @@ Ehap Ashraf Ahmed Awad
 
 This R project reanalyzes public single-cell RNA-seq data from [GSE131907](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907) to compare inferred transcription factor activity between primary lung adenocarcinoma and matched normal lung. It compares pooled macrophages with monocyte-derived macrophages (mo-Mac) to assess how much of the pooled signal persists within one subtype.
 
+## Results
+
+![Inferred transcription factor activity in pooled and monocyte-derived macrophages](matched-patient-tf-activity.svg)
+
+**Same seven patient pairs.** RELA and NFKB1 had lower inferred activity scores in monocyte-derived macrophages than in pooled macrophages. Differences in cell counts and target-gene coverage can affect the scores.
+
+![Sensitivity of inferred transcription factor activity to the minimum number of mo-Mac cells per sample](mo-mac-threshold-sensitivity.svg)
+
+**Cell-count sensitivity.** FOXO3 and BMAL1 remained negative and IRF9 remained positive at both thresholds (BH FDR < 0.05). STAT1 remained positive but crossed above the FDR cutoff at the stricter threshold. The six pairs are a subset of the original seven.
+
 ## Analysis
 
 The script uses published cell annotations, aggregates raw counts by patient and tissue, and runs paired differential expression with DESeq2. It estimates transcription factor activity using decoupleR's univariate linear model and the CollecTRI regulon network. The pooled analysis uses 10 patient pairs. The mo-Mac analysis uses seven pairs at the 30-cell threshold and six at the 50-cell threshold. It also compares pooled and mo-Mac results using the same seven patients.
